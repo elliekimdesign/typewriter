@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vintage Typewriter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="stage">
+    <!-- Paper sits above the typewriter -->
+    <section class="paper-area" aria-label="Typed page">
+      <div class="paper" id="paper">
+        <div class="paper-margin">
+          <div class="paper-text" id="paper-text"></div>
+          <span class="caret" id="caret">|</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- The typewriter -->
+    <section class="typewriter-area" aria-label="Typewriter">
+      <svg
+        id="typewriter"
+        class="typewriter"
+        viewBox="0 0 1000 700"
+        xmlns="http://www.w3.org/2000/svg"
+        role="img"
+        aria-label="Vintage 1950s manual typewriter"
+      >
+        <!-- ============ DEFINITIONS ============ -->
+        <defs>
+          <!-- Body gradient: deep gloss black with subtle highlights -->
+          <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3a3530" />
+            <stop offset="40%" stop-color="#1d1916" />
+            <stop offset="100%" stop-color="#0d0b0a" />
+          </linearGradient>
+
+          <linearGradient id="bodyHighlight" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#5a514a" stop-opacity="0.9" />
+            <stop offset="100%" stop-color="#5a514a" stop-opacity="0" />
+          </linearGradient>
+
+          <!-- Metal trim -->
+          <linearGradient id="chromeGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#e8e4dc" />
+            <stop offset="50%" stop-color="#9a948a" />
+            <stop offset="100%" stop-color="#6b665e" />
+          </linearGradient>
+
+          <!-- Platen (rubber roller) -->
+          <linearGradient id="platenGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#4a423c" />
+            <stop offset="50%" stop-color="#26211d" />
+            <stop offset="100%" stop-color="#15110f" />
+          </linearGradient>
+
+          <!-- Platen knob -->
+          <radialGradient id="knobGrad" cx="0.35" cy="0.35" r="0.7">
+            <stop offset="0%" stop-color="#7a716a" />
+            <stop offset="60%" stop-color="#3a342f" />
+            <stop offset="100%" stop-color="#1a1614" />
+          </radialGradient>
+
+          <!-- Key cap (round, dished) -->
+          <radialGradient id="keyGrad" cx="0.5" cy="0.4" r="0.7">
+            <stop offset="0%" stop-color="#fbf6ec" />
+            <stop offset="60%" stop-color="#e8dfcc" />
+            <stop offset="100%" stop-color="#a89c84" />
+          </radialGradient>
+
+          <!-- Key ring (metal) -->
+          <radialGradient id="keyRingGrad" cx="0.5" cy="0.5" r="0.55">
+            <stop offset="80%" stop-color="#c9c2b4" />
+            <stop offset="92%" stop-color="#7a7266" />
+            <stop offset="100%" stop-color="#2a2520" />
+          </radialGradient>
+
+          <!-- Ribbon spool -->
+          <radialGradient id="spoolGrad" cx="0.4" cy="0.4" r="0.7">
+            <stop offset="0%" stop-color="#b8aa92" />
+            <stop offset="60%" stop-color="#6d6354" />
+            <stop offset="100%" stop-color="#2a2520" />
+          </radialGradient>
+
+          <!-- Typebar (slim metal arm) -->
+          <linearGradient id="typebarGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#8a8278" />
+            <stop offset="50%" stop-color="#d5cebf" />
+            <stop offset="100%" stop-color="#5a5248" />
+          </linearGradient>
+
+          <!-- Soft drop shadow for the whole machine -->
+          <filter id="machineShadow" x="-10%" y="-10%" width="120%" height="130%">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="6" />
+            <feOffset dx="0" dy="8" result="off" />
+            <feComponentTransfer><feFuncA type="linear" slope="0.45" /></feComponentTransfer>
+            <feMerge>
+              <feMergeNode />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+
+          <!-- Paper-edge subtle shadow -->
+          <filter id="paperShadow" x="-10%" y="-10%" width="120%" height="130%">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="2" />
+            <feOffset dx="0" dy="2" result="off" />
+            <feComponentTransfer><feFuncA type="linear" slope="0.3" /></feComponentTransfer>
+            <feMerge>
+              <feMergeNode />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- ============ TYPEWRITER GROUP ============ -->
+        <g id="machine" filter="url(#machineShadow)">
+
+          <!-- ---- Back panel / body base ---- -->
+          <path
+            d="M 90 360
+               Q 90 320 130 320
+               L 870 320
+               Q 910 320 910 360
+               L 910 600
+               Q 910 640 870 640
+               L 130 640
+               Q 90 640 90 600 Z"
+            fill="url(#bodyGrad)"
+            stroke="#0a0908"
+            stroke-width="2"
+          />
+
+          <!-- Subtle top highlight on body -->
+          <path
+            d="M 130 320 Q 130 332 142 332 L 858 332 Q 870 332 870 320"
+            fill="url(#bodyHighlight)"
+            opacity="0.6"
+          />
+
+          <!-- Front face slope (where keys sit) -->
+          <path
+            d="M 130 340
+               L 870 340
+               L 850 560
+               L 150 560 Z"
+            fill="#15110f"
+            stroke="#000"
+            stroke-width="1"
+          />
+
+          <!-- ---- Brand nameplate ---- -->
+          <g id="nameplate" transform="translate(500 588)">
+            <rect x="-65" y="-14" width="130" height="28" rx="3"
+                  fill="url(#chromeGrad)" stroke="#3a342f" stroke-width="1" />
+            <text x="0" y="5" text-anchor="middle"
+                  font-family="Georgia, 'Times New Roman', serif"
+                  font-size="14" font-style="italic" font-weight="700"
+                  fill="#2a2520" letter-spacing="2">Eliza</text>
+          </g>
+
+          <!-- ---- Bell (right side) ---- -->
+          <g id="bell" transform="translate(880 410)">
+            <circle r="14" fill="url(#chromeGrad)" stroke="#3a342f" stroke-width="1.5" />
+            <circle r="9" fill="#3a342f" />
+            <circle r="3" fill="#1a1614" />
+          </g>
+
+          <!-- ---- Return lever (left side) ---- -->
+          <g id="return-lever" transform="translate(120 340)">
+            <rect x="-4" y="-90" width="8" height="100" rx="3"
+                  fill="url(#chromeGrad)" stroke="#1a1614" stroke-width="1" />
+            <circle cx="0" cy="-95" r="9" fill="url(#knobGrad)" stroke="#0a0908" stroke-width="1" />
+          </g>
+
+          <!-- ---- Line-spacing knob (left of platen) ---- -->
+          <g id="line-knob" transform="translate(115 215)">
+            <circle r="30" fill="url(#knobGrad)" stroke="#0a0908" stroke-width="2" />
+            <circle r="22" fill="none" stroke="#1a1614" stroke-width="1" opacity="0.6" />
+            <!-- Knurled edge marks -->
+            <g stroke="#1a1614" stroke-width="1" opacity="0.5">
+              <line x1="-30" y1="0" x2="-26" y2="0" />
+              <line x1="26" y1="0" x2="30" y2="0" />
+              <line x1="0" y1="-30" x2="0" y2="-26" />
+              <line x1="0" y1="26" x2="0" y2="30" />
+              <line x1="-21" y1="-21" x2="-18" y2="-18" />
+              <line x1="21" y1="-21" x2="18" y2="-18" />
+              <line x1="-21" y1="21" x2="-18" y2="18" />
+              <line x1="21" y1="21" x2="18" y2="18" />
+            </g>
+          </g>
+
+          <!-- ---- Right knob (mirror) ---- -->
+          <g id="right-knob" transform="translate(885 215)">
+            <circle r="30" fill="url(#knobGrad)" stroke="#0a0908" stroke-width="2" />
+            <circle r="22" fill="none" stroke="#1a1614" stroke-width="1" opacity="0.6" />
+            <g stroke="#1a1614" stroke-width="1" opacity="0.5">
+              <line x1="-30" y1="0" x2="-26" y2="0" />
+              <line x1="26" y1="0" x2="30" y2="0" />
+              <line x1="0" y1="-30" x2="0" y2="-26" />
+              <line x1="0" y1="26" x2="0" y2="30" />
+            </g>
+          </g>
+
+          <!-- ============ CARRIAGE (slides horizontally) ============ -->
+          <g id="carriage" transform="translate(0 0)">
+            <!-- Carriage rail / body -->
+            <rect x="150" y="170" width="700" height="90" rx="8"
+                  fill="#1a1614" stroke="#000" stroke-width="2" />
+            <rect x="160" y="178" width="680" height="14" rx="3"
+                  fill="url(#chromeGrad)" opacity="0.6" />
+
+            <!-- Platen (rubber roller) -->
+            <rect x="160" y="195" width="680" height="55" rx="27"
+                  fill="url(#platenGrad)" stroke="#000" stroke-width="1.5" />
+
+            <!-- Paper sheet curled over the platen (visual only, decorative) -->
+            <g id="svg-paper" filter="url(#paperShadow)">
+              <path
+                d="M 220 215
+                   Q 220 198 240 198
+                   L 780 198
+                   Q 800 198 800 215
+                   L 800 245
+                   Q 800 252 780 252
+                   L 240 252
+                   Q 220 252 220 245 Z"
+                fill="#f5efe0"
+                stroke="#c8bfa8"
+                stroke-width="1"
+              />
+              <!-- subtle paper lines for visual interest -->
+              <line x1="240" y1="225" x2="780" y2="225" stroke="#e0d8c2" stroke-width="0.5" />
+              <line x1="240" y1="238" x2="780" y2="238" stroke="#e0d8c2" stroke-width="0.5" />
+            </g>
+
+            <!-- Paper guide rails -->
+            <rect x="465" y="160" width="3" height="50" fill="url(#chromeGrad)" />
+            <rect x="530" y="160" width="3" height="50" fill="url(#chromeGrad)" />
+          </g>
+
+          <!-- ============ TYPEBAR BASKET ============ -->
+          <!-- A fan of slim metal arms radiating up from a hub at the bottom.
+               Each typebar shares the same length and pivot; CSS rotates
+               them around the basket hub so the head meets the strike point.
+               Rest position is hidden behind the typewriter body. -->
+          <g id="typebar-basket" transform="translate(500 470)">
+            <!-- basket hub (decorative, mostly hidden) -->
+            <ellipse cx="0" cy="0" rx="120" ry="22"
+                     fill="#0a0908" stroke="#000" stroke-width="1" opacity="0.9" />
+            <!-- 26 typebars (one per letter), all stacked at rest -->
+            <g id="typebars">
+              <!-- bars are generated inline; each is a long thin rect with a small
+                   stamp head; CSS rotates the whole .typebar group from its
+                   pivot point (0,0) up to a strike angle. -->
+              <g class="typebar" id="bar-a"><rect x="-2" y="-260" width="4" height="260" fill="url(#typebarGrad)" /><rect x="-6" y="-272" width="12" height="14" rx="2" fill="#2a2520" stroke="#000" /><text x="0" y="-261" text-anchor="middle" font-size="9" font-family="serif" fill="#e8dfcc">a</text></g>
+              <g class="typebar" id="bar-b"><rect x="-2" y="-260" width="4" height="260" fill="url(#typebarGrad)" /><rect x="-6" y="-272" width="12" height="14" rx="2" fill="#2a2520" stroke="#000" /><text x="0" y="-261" text-anchor="middle" font-size="9" font-family="serif" fill="#e8dfcc">b</text></g>
+              <g class="typebar" id="bar-c"><rect x="-2" y="-260" width="4" height="260" fill="url(#typebarGrad)" /><rect x="-6" y="-272" width="12" height="14" rx="2" fill="#2a2520" stroke="#000" /><text x="0" y="-261" text-anchor="middle" font-size="9" font-family="serif" fill="#e8dfcc">c</text></g>
+              <g class="typebar" id="bar-d"><rect x="-2" y="-260" width="4" height="260" fill="url(#typebarGrad)" /><rect x="-6" y="-272" width="12" height="14" rx="2" fill="#2a2520" stroke="#000" /><text x="0" y="-261" text-anchor="middle" font-size="9" font-family="serif" fill="#e8dfcc">d</text></g>
+              <g class="typebar" id="bar-e"><rect x="-2" y="-260" width="4" height="260" fill="url(#typebarGrad)" /><rect x="-6" y="-272" width="12" height="14" rx="2" fill="#2a2520" stroke="#000" /><text x="0" y="-261" text-anchor="middle" font-size="9" font-family="serif" fill="#e8dfcc">e</text></g>
+              <g class="typebar" id="bar-f"><rect x="-2" y="-260" width="4" height="260" fill="url(#typebarGrad)" /><rect x="-6" y="-272" width="12" height="14" rx="2" fill="#2a2520" stroke="#000" /><text x="0" y="-261" text-anchor="middle" font-size="9" font-family="serif" fill="#e8dfcc">f</text></g>
+              <g class="typebar" id="bar-g"><rect x="-2" y="-260" width="4" height="260" fill="url(#typebarGrad)" /><rect x="-6" y="-272" width="12" height="14" rx="2" fill="#2a2520" stroke="#000" /><text x="0" y="-261" text-anchor="middle" font-size="9" font-family="serif" fill="#e8dfcc">g</text></g>
+              <g class="typebar" id="bar-h"><rect x="-2" y="-260" width="4" height="260" fill="url(#typebarGrad)" /><rect x="-6" y="-272" width="12" height="14" rx="2" fill="#2a2520" stroke="#000" /><text x="0" y="-261" text-anchor="middle" font-size="9" font-family="serif" fill="#e8dfcc">h</text></g>
+              <g class="typebar" id="bar-i"><rect x="-2" y="-260" width="4" height="260" fill="url(#typebarGrad)" /><rect x="-6" y="-272" width="12" height="14" rx="2" fill="#2a2520" stroke="#000" /><text x="0" y="-261" text-anchor="middle" font-size="9" font-family="serif" fill="#e8dfcc">i</text></g>
+              <g class="typebar" id="bar-j"><rect x="-2" y="-260" width="4" height="260" fill="url(#typebarGrad)" /><rect x="-6" y="-272" width="12" height="14" rx="2" fill="#2a2520" stroke="#000" /><text x="0" y="-261" text-anchor="middle" font-size="9" font-family="serif" fill="#e8dfcc">j</text></g>
+              <g class="typebar" id="bar-k"><rect x="-2" y="-260" width="4" height="260" fill="url(#typebarGrad)" /><rect x="-6" y="-272" width="12" height="14" rx="2" fill="#2a2520" stroke="#000" /><text x="0" y="-261" text-anchor="middle" font-size="9" font-family="serif" fill="#e8dfcc">k</text></g>
+              <g class="typebar" id="bar-l"><rect x="-2" y="-260" width="4" height="260" fill="url(#typebarGrad)" /><rect x="-6" y="-272" width="12" height="14" rx="2" fill="#2a2520" stroke="#000" /><text x="0" y="-261" text-anchor="middle" font-size="9" font-family="serif" fill="#e8dfcc">l</text></g>
+              <g class="typebar" id="bar-m"><rect x="-2" y="-260" width="4" height="260" fill="url(#typebarGrad)" /><rect x="-6" y="-272" width="12" height="14" rx="2" fill="#2a2520" stroke="#000" /><text x="0" y="-261" text-anchor="middle" font-size="9" font-family="serif" fill="#e8dfcc">m</text></g>
+              <g class="typebar" id="bar-n"><rect x="-2" y="-260" width="4" height="260" fill="url(#typebarGrad)" /><rect x="-6" y="-272" width="12" height="14" rx="2" fill="#2a2520" stroke="#000" /><text x="0" y="-261" text-anchor="middle" font-size="9" font-family="serif" fill="#e8dfcc">n</text></g>
+              <g class="typebar" id="bar-o"><rect x="-2" y="-260" width="4" height="260" fill="url(#typebarGrad)" /><rect x="-6" y="-272" width="12" height="14" rx="2" fill="#2a2520" stroke="#000" /><text x="0" y="-261" text-anchor="middle" font-size="9" font-family="serif" fill="#e8dfcc">o</text></g>
+              <g class="typebar" id="bar-p"><rect x="-2" y="-260" width="4" height="260" fill="url(#typebarGrad)" /><rect x="-6" y="-272" width="12" height="14" rx="2" fill="#2a2520" stroke="#000" /><text x="0" y="-261" text-anchor="middle" font-size="9" font-family="serif" fill="#e8dfcc">p</text></g>
+              <g class="typebar" id="bar-q"><rect x="-2" y="-260" width="4" height="260" fill="url(#typebarGrad)" /><rect x="-6" y="-272" width="12" height="14" rx="2" fill="#2a2520" stroke="#000" /><text x="0" y="-261" text-anchor="middle" font-size="9" font-family="serif" fill="#e8dfcc">q</text></g>
+              <g class="typebar" id="bar-r"><rect x="-2" y="-260" width="4" height="260" fill="url(#typebarGrad)" /><rect x="-6" y="-272" width="12" height="14" rx="2" fill="#2a2520" stroke="#000" /><text x="0" y="-261" text-anchor="middle" font-size="9" font-family="serif" fill="#e8dfcc">r</text></g>
+              <g class="typebar" id="bar-s"><rect x="-2" y="-260" width="4" height="260" fill="url(#typebarGrad)" /><rect x="-6" y="-272" width="12" height="14" rx="2" fill="#2a2520" stroke="#000" /><text x="0" y="-261" text-anchor="middle" font-size="9" font-family="serif" fill="#e8dfcc">s</text></g>
+              <g class="typebar" id="bar-t"><rect x="-2" y="-260" width="4" height="260" fill="url(#typebarGrad)" /><rect x="-6" y="-272" width="12" height="14" rx="2" fill="#2a2520" stroke="#000" /><text x="0" y="-261" text-anchor="middle" font-size="9" font-family="serif" fill="#e8dfcc">t</text></g>
+              <g class="typebar" id="bar-u"><rect x="-2" y="-260" width="4" height="260" fill="url(#typebarGrad)" /><rect x="-6" y="-272" width="12" height="14" rx="2" fill="#2a2520" stroke="#000" /><text x="0" y="-261" text-anchor="middle" font-size="9" font-family="serif" fill="#e8dfcc">u</text></g>
+              <g class="typebar" id="bar-v"><rect x="-2" y="-260" width="4" height="260" fill="url(#typebarGrad)" /><rect x="-6" y="-272" width="12" height="14" rx="2" fill="#2a2520" stroke="#000" /><text x="0" y="-261" text-anchor="middle" font-size="9" font-family="serif" fill="#e8dfcc">v</text></g>
+              <g class="typebar" id="bar-w"><rect x="-2" y="-260" width="4" height="260" fill="url(#typebarGrad)" /><rect x="-6" y="-272" width="12" height="14" rx="2" fill="#2a2520" stroke="#000" /><text x="0" y="-261" text-anchor="middle" font-size="9" font-family="serif" fill="#e8dfcc">w</text></g>
+              <g class="typebar" id="bar-x"><rect x="-2" y="-260" width="4" height="260" fill="url(#typebarGrad)" /><rect x="-6" y="-272" width="12" height="14" rx="2" fill="#2a2520" stroke="#000" /><text x="0" y="-261" text-anchor="middle" font-size="9" font-family="serif" fill="#e8dfcc">x</text></g>
+              <g class="typebar" id="bar-y"><rect x="-2" y="-260" width="4" height="260" fill="url(#typebarGrad)" /><rect x="-6" y="-272" width="12" height="14" rx="2" fill="#2a2520" stroke="#000" /><text x="0" y="-261" text-anchor="middle" font-size="9" font-family="serif" fill="#e8dfcc">y</text></g>
+              <g class="typebar" id="bar-z"><rect x="-2" y="-260" width="4" height="260" fill="url(#typebarGrad)" /><rect x="-6" y="-272" width="12" height="14" rx="2" fill="#2a2520" stroke="#000" /><text x="0" y="-261" text-anchor="middle" font-size="9" font-family="serif" fill="#e8dfcc">z</text></g>
+              <!-- generic typebar for non-letters (punctuation, digits) -->
+              <g class="typebar" id="bar-default"><rect x="-2" y="-260" width="4" height="260" fill="url(#typebarGrad)" /><rect x="-6" y="-272" width="12" height="14" rx="2" fill="#2a2520" stroke="#000" /></g>
+            </g>
+          </g>
+
+          <!-- ============ KEYBOARD ============ -->
+          <!-- 4 rows of round dished keys in a slight curve.
+               Each <g class="key" id="key-{letter}"> contains a ring + cap + label.
+               Rows are staggered vintage-style. -->
+          <g id="keyboard">
+
+            <!-- Row 1: numbers / top row: Q W E R T Y U I O P -->
+            <g class="key" id="key-q"><circle cx="220" cy="430" r="20" fill="url(#keyRingGrad)" /><circle cx="220" cy="430" r="16" fill="url(#keyGrad)" /><text x="220" y="436" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-weight="700" fill="#2a2520">Q</text></g>
+            <g class="key" id="key-w"><circle cx="280" cy="430" r="20" fill="url(#keyRingGrad)" /><circle cx="280" cy="430" r="16" fill="url(#keyGrad)" /><text x="280" y="436" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-weight="700" fill="#2a2520">W</text></g>
+            <g class="key" id="key-e"><circle cx="340" cy="430" r="20" fill="url(#keyRingGrad)" /><circle cx="340" cy="430" r="16" fill="url(#keyGrad)" /><text x="340" y="436" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-weight="700" fill="#2a2520">E</text></g>
+            <g class="key" id="key-r"><circle cx="400" cy="430" r="20" fill="url(#keyRingGrad)" /><circle cx="400" cy="430" r="16" fill="url(#keyGrad)" /><text x="400" y="436" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-weight="700" fill="#2a2520">R</text></g>
+            <g class="key" id="key-t"><circle cx="460" cy="430" r="20" fill="url(#keyRingGrad)" /><circle cx="460" cy="430" r="16" fill="url(#keyGrad)" /><text x="460" y="436" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-weight="700" fill="#2a2520">T</text></g>
+            <g class="key" id="key-y"><circle cx="520" cy="430" r="20" fill="url(#keyRingGrad)" /><circle cx="520" cy="430" r="16" fill="url(#keyGrad)" /><text x="520" y="436" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-weight="700" fill="#2a2520">Y</text></g>
+            <g class="key" id="key-u"><circle cx="580" cy="430" r="20" fill="url(#keyRingGrad)" /><circle cx="580" cy="430" r="16" fill="url(#keyGrad)" /><text x="580" y="436" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-weight="700" fill="#2a2520">U</text></g>
+            <g class="key" id="key-i"><circle cx="640" cy="430" r="20" fill="url(#keyRingGrad)" /><circle cx="640" cy="430" r="16" fill="url(#keyGrad)" /><text x="640" y="436" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-weight="700" fill="#2a2520">I</text></g>
+            <g class="key" id="key-o"><circle cx="700" cy="430" r="20" fill="url(#keyRingGrad)" /><circle cx="700" cy="430" r="16" fill="url(#keyGrad)" /><text x="700" y="436" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-weight="700" fill="#2a2520">O</text></g>
+            <g class="key" id="key-p"><circle cx="760" cy="430" r="20" fill="url(#keyRingGrad)" /><circle cx="760" cy="430" r="16" fill="url(#keyGrad)" /><text x="760" y="436" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-weight="700" fill="#2a2520">P</text></g>
+
+            <!-- Row 2: A S D F G H J K L -->
+            <g class="key" id="key-a"><circle cx="240" cy="480" r="20" fill="url(#keyRingGrad)" /><circle cx="240" cy="480" r="16" fill="url(#keyGrad)" /><text x="240" y="486" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-weight="700" fill="#2a2520">A</text></g>
+            <g class="key" id="key-s"><circle cx="300" cy="480" r="20" fill="url(#keyRingGrad)" /><circle cx="300" cy="480" r="16" fill="url(#keyGrad)" /><text x="300" y="486" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-weight="700" fill="#2a2520">S</text></g>
+            <g class="key" id="key-d"><circle cx="360" cy="480" r="20" fill="url(#keyRingGrad)" /><circle cx="360" cy="480" r="16" fill="url(#keyGrad)" /><text x="360" y="486" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-weight="700" fill="#2a2520">D</text></g>
+            <g class="key" id="key-f"><circle cx="420" cy="480" r="20" fill="url(#keyRingGrad)" /><circle cx="420" cy="480" r="16" fill="url(#keyGrad)" /><text x="420" y="486" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-weight="700" fill="#2a2520">F</text></g>
+            <g class="key" id="key-g"><circle cx="480" cy="480" r="20" fill="url(#keyRingGrad)" /><circle cx="480" cy="480" r="16" fill="url(#keyGrad)" /><text x="480" y="486" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-weight="700" fill="#2a2520">G</text></g>
+            <g class="key" id="key-h"><circle cx="540" cy="480" r="20" fill="url(#keyRingGrad)" /><circle cx="540" cy="480" r="16" fill="url(#keyGrad)" /><text x="540" y="486" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-weight="700" fill="#2a2520">H</text></g>
+            <g class="key" id="key-j"><circle cx="600" cy="480" r="20" fill="url(#keyRingGrad)" /><circle cx="600" cy="480" r="16" fill="url(#keyGrad)" /><text x="600" y="486" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-weight="700" fill="#2a2520">J</text></g>
+            <g class="key" id="key-k"><circle cx="660" cy="480" r="20" fill="url(#keyRingGrad)" /><circle cx="660" cy="480" r="16" fill="url(#keyGrad)" /><text x="660" y="486" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-weight="700" fill="#2a2520">K</text></g>
+            <g class="key" id="key-l"><circle cx="720" cy="480" r="20" fill="url(#keyRingGrad)" /><circle cx="720" cy="480" r="16" fill="url(#keyGrad)" /><text x="720" y="486" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-weight="700" fill="#2a2520">L</text></g>
+
+            <!-- Row 3: Z X C V B N M -->
+            <g class="key" id="key-z"><circle cx="270" cy="530" r="20" fill="url(#keyRingGrad)" /><circle cx="270" cy="530" r="16" fill="url(#keyGrad)" /><text x="270" y="536" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-weight="700" fill="#2a2520">Z</text></g>
+            <g class="key" id="key-x"><circle cx="330" cy="530" r="20" fill="url(#keyRingGrad)" /><circle cx="330" cy="530" r="16" fill="url(#keyGrad)" /><text x="330" y="536" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-weight="700" fill="#2a2520">X</text></g>
+            <g class="key" id="key-c"><circle cx="390" cy="530" r="20" fill="url(#keyRingGrad)" /><circle cx="390" cy="530" r="16" fill="url(#keyGrad)" /><text x="390" y="536" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-weight="700" fill="#2a2520">C</text></g>
+            <g class="key" id="key-v"><circle cx="450" cy="530" r="20" fill="url(#keyRingGrad)" /><circle cx="450" cy="530" r="16" fill="url(#keyGrad)" /><text x="450" y="536" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-weight="700" fill="#2a2520">V</text></g>
+            <g class="key" id="key-b"><circle cx="510" cy="530" r="20" fill="url(#keyRingGrad)" /><circle cx="510" cy="530" r="16" fill="url(#keyGrad)" /><text x="510" y="536" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-weight="700" fill="#2a2520">B</text></g>
+            <g class="key" id="key-n"><circle cx="570" cy="530" r="20" fill="url(#keyRingGrad)" /><circle cx="570" cy="530" r="16" fill="url(#keyGrad)" /><text x="570" y="536" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-weight="700" fill="#2a2520">N</text></g>
+            <g class="key" id="key-m"><circle cx="630" cy="530" r="20" fill="url(#keyRingGrad)" /><circle cx="630" cy="530" r="16" fill="url(#keyGrad)" /><text x="630" y="536" text-anchor="middle" font-size="14" font-family="Georgia, serif" font-weight="700" fill="#2a2520">M</text></g>
+
+            <!-- Punctuation -->
+            <g class="key" id="key-comma"><circle cx="690" cy="530" r="20" fill="url(#keyRingGrad)" /><circle cx="690" cy="530" r="16" fill="url(#keyGrad)" /><text x="690" y="536" text-anchor="middle" font-size="16" font-family="Georgia, serif" font-weight="700" fill="#2a2520">,</text></g>
+            <g class="key" id="key-period"><circle cx="750" cy="530" r="20" fill="url(#keyRingGrad)" /><circle cx="750" cy="530" r="16" fill="url(#keyGrad)" /><text x="750" y="536" text-anchor="middle" font-size="16" font-family="Georgia, serif" font-weight="700" fill="#2a2520">.</text></g>
+
+            <!-- Space bar -->
+            <g class="key" id="key-space">
+              <rect x="300" y="572" width="400" height="22" rx="6" fill="url(#keyRingGrad)" />
+              <rect x="304" y="574" width="392" height="18" rx="4" fill="url(#keyGrad)" />
+            </g>
+          </g>
+
+          <!-- ---- Ribbon spools on top (above keyboard area, behind paper) ---- -->
+          <g id="spool-left" transform="translate(220 320)">
+            <circle r="32" fill="url(#spoolGrad)" stroke="#000" stroke-width="1.5" />
+            <circle r="20" fill="#1a1614" />
+            <circle r="6" fill="#5a5248" />
+          </g>
+          <g id="spool-right" transform="translate(780 320)">
+            <circle r="32" fill="url(#spoolGrad)" stroke="#000" stroke-width="1.5" />
+            <circle r="20" fill="#1a1614" />
+            <circle r="6" fill="#5a5248" />
+          </g>
+          <!-- Ribbon thread between spools -->
+          <path d="M 252 320 Q 500 305 748 320"
+                stroke="#4a1a1a" stroke-width="3" fill="none" opacity="0.85" />
+
+        </g>
+      </svg>
+    </section>
+
+    <!-- Controls -->
+    <section class="controls">
+      <p class="hint">Type on your keyboard — the typewriter responds.</p>
+      <button id="download-btn" type="button">Print / Save page as PDF</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
